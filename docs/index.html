@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WireGuard Sec Guard — wg0.conf VPN &amp; Post-Quantum Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Zero-Upload Client-Side Auditor · WireGuard wg0.conf</div>
+      <h1>WireGuard Sec Guard</h1>
+      <p class="subtitle">
+        Audit WireGuard wg0.conf files for missing post-quantum PresharedKey, inline PrivateKey exposure,
+        wildcard AllowedIPs (0.0.0.0/0), unsafe PostUp hooks, SaveConfig drift, NAT keepalive, and DNS leaks.
+      </p>
+      <div class="actions">
+        <button id="loadVulnerableBtn" type="button" class="btn btn-secondary">Load Vulnerable wg0.conf</button>
+        <button id="loadHardenedBtn" type="button" class="btn btn-primary">Load Hardened wg0.conf</button>
+        <label class="btn btn-outline" for="fileInput">Open Local .conf</label>
+        <input id="fileInput" type="file" accept=".conf,.ini,.txt,text/plain" hidden />
+        <button id="auditBtn" type="button" class="btn btn-accent">Run Audit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>WireGuard Configuration (wg0.conf)</h2>
+        <span id="metaLine" class="meta-line">Ready</span>
+      </div>
+      <textarea id="confInput" spellcheck="false" aria-label="WireGuard configuration"></textarea>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>VPN Security Audit Report</h2>
+        <span id="scoreSummary" class="score-pill">0/100 (AT_RISK) · 0 finding(s)</span>
+      </div>
+      <div id="findingsList" class="findings-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>100% browser-local execution — your VPN keys and configs never leave your machine.</span>
+    <a href="https://github.com/OnTechnologyCo/wireguard-sec-guard" target="_blank" rel="noopener noreferrer">GitHub &amp; Python CLI</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
